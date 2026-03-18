@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="container mt-4">
+<h3>จัดการเมนู</h3>
+
+<form method="POST">
+    <input name="name" placeholder="ชื่ออาหาร" class="form-control my-2">
+    <input name="price" placeholder="ราคา" class="form-control my-2">
+    <button class="btn btn-success">เพิ่ม</button>
+</form>
+
+<hr>
+
+{% for i in items %}
+<form action="/menu/edit/{{ i[0] }}" method="POST" class="d-flex gap-2">
+    <input name="name" value="{{ i[1] }}">
+    <input name="price" value="{{ i[2] }}">
+    <button class="btn btn-warning">แก้</button>
+    <a href="/menu/delete/{{ i[0] }}" class="btn btn-danger">ลบ</a>
+</form>
+{% endfor %}
+
+</div>
+
+{% endblock %}

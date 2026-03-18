@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="container mt-4 text-center">
+
+    <img src="/static/food.jpg" class="img-fluid rounded mb-4">
+
+    <h2>🍽 เมนูอาหาร</h2>
+
+    <div class="row mt-3">
+    {% for i in items %}
+        <div class="col-md-4">
+            <div class="card p-3">
+                <h5>{{ i[1] }}</h5>
+                <p>{{ i[2] }} บาท</p>
+
+                {% if session.get('user') %}
+                    <a href="/menu/order/{{ i[0] }}" class="btn btn-success">สั่งอาหาร</a>
+                {% else %}
+                    <a href="/users/auth" class="btn btn-warning">ล็อคอินก่อน</a>
+                {% endif %}
+            </div>
+        </div>
+    {% endfor %}
+    </div>
+
+</div>
+
+{% endblock %}

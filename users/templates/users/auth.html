@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="container mt-5 col-md-4">
+
+<h3>Login / Register</h3>
+
+<form method="POST">
+    <input type="hidden" name="action" value="login">
+    <input class="form-control my-2" name="username" placeholder="Username">
+    <input class="form-control my-2" type="password" name="password">
+    <button class="btn btn-primary w-100">Login</button>
+</form>
+
+<hr>
+
+<form method="POST">
+    <input type="hidden" name="action" value="register">
+    <input class="form-control my-2" name="username">
+    <input class="form-control my-2" type="password" name="password">
+    <button class="btn btn-success w-100">Register</button>
+</form>
+
+</div>
+
+{% endblock %}

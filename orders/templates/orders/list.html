@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="container mt-4">
+<h3>ออเดอร์</h3>
+
+<table class="table">
+<tr><th>User</th><th>Menu</th><th>Status</th><th>Action</th></tr>
+
+{% for o in orders %}
+<tr>
+<td>{{ o[1] }}</td>
+<td>{{ o[2] }}</td>
+<td>{{ o[3] }}</td>
+<td>
+    <a href="/orders/status/{{ o[0] }}/cooking">Cooking</a>
+    <a href="/orders/status/{{ o[0] }}/done">Done</a>
+</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+
+{% endblock %}
